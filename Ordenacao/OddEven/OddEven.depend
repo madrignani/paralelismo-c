@@ -1,0 +1,10 @@
+# depslib dependency file v1.0
+1737935695 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\ordenacao\oddeven\main.cpp
+	<iostream>
+	<vector>
+	<cstdlib>
+	<ctime>
+	<fstream>
+	<pthread.h>
+	<cstring>
+

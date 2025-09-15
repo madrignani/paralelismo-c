@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1738103112 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\calculointegral\main.cpp
+	<iostream>
+	<iomanip>
+	<cmath>
+	<ctime>
+
+1738103112 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\calculointegral\serial\main.cpp
+	<iostream>
+	<iomanip>
+	<cmath>
+	<ctime>
+

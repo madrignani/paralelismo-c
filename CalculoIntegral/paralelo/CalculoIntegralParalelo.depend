@@ -1,0 +1,8 @@
+# depslib dependency file v1.0
+1738105488 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\calculointegral\paralelo\calculointegralparalelo\main.cpp
+	<iostream>
+	<iomanip>
+	<cmath>
+	<pthread.h>
+	<ctime>
+

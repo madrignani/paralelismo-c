@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1737906563 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\multiplicacaomatrizes\multiplicacaomatrizes\main.cpp
+	<iostream>
+	<vector>
+	<cstdlib>
+	<ctime>
+	<fstream>
+	<unistd.h>
+	<pthread.h>
+
+1737906563 source:d:\giovanni\aplicativos\c_projetos\ppc_prova02\multiplicacaomatrizes\main.cpp
+	<iostream>
+	<vector>
+	<cstdlib>
+	<ctime>
+	<fstream>
+	<unistd.h>
+	<pthread.h>
+

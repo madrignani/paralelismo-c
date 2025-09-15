@@ -1,0 +1,88 @@
+// TRABALHO PARA A P2 - PARALELIZAÇÃO DE ALGORITMOS
+// GIOVANNI DE OLIVEIRA MADRIGNANI, RENAN WENDERROSCKY HOTTZ
+// CENTRO FEDERAL DE EDUCAÇÃO TECNOLÓGICA CELSO SUCKOW DA FONSECA
+// PROGRAMAÇÃO PARALELA E CONCORRENTE - PROF. BRUNO FREITAS
+// NOVA FRIBURGO, 26 DE JANEIRO DE 2025
+
+// ALGORITMO 04 - CALCULO DA INTEGRAL (SERIAL)
+
+
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+#include <ctime>
+
+
+double functionH(double x) {
+    return 0.5 * sin(2 * M_PI * x);
+}
+
+
+double functionG(double x) {
+    return (1.0 / 3.0) * pow(x, 2) + 4 * x + 2;
+}
+
+
+double functionF(double x) {
+    int trunc_x = static_cast<int>(x);
+    double sum = 0.0;
+
+    for (int y = 1; y <= trunc_x; y++) {
+        sum += pow(x, y) / tgamma(y + 1);
+    }
+
+    return sum;
+}
+
+
+double integrand(double x) {
+    return ( functionF(x) * functionG(functionH(x)) );
+}
+
+
+double trapezoidalIntegral(double a, double b, int n) {
+    double delta_x = (b - a) / n;
+    double integral = 0.0;
+
+    for (int i = 0; i <= n; i++) {
+        double x = a + i * delta_x;
+        double weight = (i == 0 || i == n) ? 1 : 2;
+        integral += weight * integrand(x);
+    }
+
+    integral *= delta_x / 2.0;
+    return integral;
+}
+
+
+int main() {
+    std::cout << "ALGORITMO 04 - CALCULO DA INTEGRAL (SERIAL)\n";
+    double inferior = 01.0;
+    double superior = 20.0;
+    int subintervals;
+    double result, elapsed_time;
+
+    std::cout << "Digite o nivel de sub-intervalos para precisao do calculo (1 a 5): ";
+    std::cin >> subintervals;
+    if (subintervals == 1) { subintervals = 100;
+    } else if (subintervals == 2) { subintervals = 1000;
+    } else if (subintervals == 3) { subintervals = 10000;
+    } else if (subintervals == 4) { subintervals = 1000000;
+    } else if (subintervals == 5) { subintervals = 10000000;
+    } else {
+        std::cout << "Entrada inválida. Por favor, digite um número de 1 a 5." << std::endl;
+        return 1;
+    }
+
+    clock_t start_time = clock();
+    result = trapezoidalIntegral(inferior, superior, subintervals);
+    clock_t end_time = clock();
+    elapsed_time = double(end_time - start_time) / CLOCKS_PER_SEC;
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "\nTEMPO DE EXECUCAO: " << elapsed_time << " SEGUNDOS" << std::endl;
+    std::cout << "RESULTADO APROXIMADO DA INTEGRAL: " << result << std::endl;
+
+    std::cout << "\n";
+    return 0;
+}
